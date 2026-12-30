@@ -1,0 +1,19 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Navigation } from '@/components/Navigation';
+import { rooms } from '@/lib/content';
+import './globals.css';
+
+export const metadata:Metadata = {
+  title:{default:'usual_prakash — a little room for everything',template:'%s · usual_prakash'},
+  description:'An independent personal corner of the web: notes, films, racing, software, photographs and things worth discovering.',
+  openGraph:{title:'usual_prakash',description:'A little room for everything.',type:'website'},
+};
+export default function RootLayout({children}:{children:React.ReactNode}){
+  return <html lang="en"><body>
+    <a className="skip-link" href="#main-content">Skip to content</a>
+    <Navigation/>
+    <main id="main-content" tabIndex={-1}>{children}</main>
+    <footer className="site-footer"><div className="footer-main"><div><Link href="/" className="footer-brand">usual<span>_</span>prakash.</Link><p>Made for absolutely no practical reason.</p></div><nav aria-label="Explore more">{rooms.map(r=><Link key={r.href} href={r.href}>{r.name}</Link>)}</nav></div><div className="footer-bottom"><span>© Ujjwal Prakash</span><a href="/image-credits.txt">Image & palette credits</a><a href="https://www.instagram.com/usual_prakash/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></div></footer>
+  </body></html>;
+}

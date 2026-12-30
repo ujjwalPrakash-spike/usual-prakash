@@ -1,0 +1,53 @@
+export type Room = { href: string; name: string; descriptor: string; number: string; color: string };
+export const rooms: Room[] = [
+  {href:'/notebook', name:'The notebook', descriptor:'Half-formed thoughts & things worth saying.', number:'01', color:'#f3dbdf'},
+  {href:'/shelf', name:'The shelf', descriptor:'Good corners of the very strange internet.', number:'02', color:'#eddfd1'},
+  {href:'/frames', name:'The window', descriptor:'Pictures, art and moments to look at twice.', number:'03', color:'#d5e3e8'},
+  {href:'/cinema', name:'Screening room', descriptor:'Films, feelings and the after-credits walk.', number:'04', color:'#e5ccd5'},
+  {href:'/garage', name:'The garage', descriptor:'Fast things. Slow Sunday drives. Entropy.', number:'05', color:'#e0e8e0'},
+  {href:'/workbench', name:'The workbench', descriptor:'Software and making unnecessary things.', number:'06', color:'#e2ddea'},
+];
+export type Asset = {src:string; alt:string; credit:string; source:string; width:number; height:number};
+export const art = {
+  clouds:{src:'/images/cotton-candy-cloud.jpg',alt:'A rose-colored cloud floating across a pale blue sky',credit:'eberhard grossgasteiger / Pexels',source:'https://www.pexels.com/photo/clouds-1612432/',width:1000,height:667},
+  dusk:{src:'/images/pink-cloudscape.jpg',alt:'Soft blue and lavender clouds under a pink evening sky',credit:'Natalia García Prieto / Pexels',source:'https://www.pexels.com/photo/clouds-under-pink-sky-13367878/',width:1000,height:687},
+  flowers:{src:'/images/instant-film-flowers.jpg',alt:'An instant-film photograph of pink flowers set against a saturated blue sky',credit:'Lisa Fotios / Pexels',source:'https://www.pexels.com/photo/pink-flowers-on-an-instant-film-7819716/',width:798,height:1000},
+  field:{src:'/images/pink-flowers-hillside.jpg',alt:'A sloping field covered in small pink flowers under a blue sky',credit:'Duc Nguyen / Pexels',source:'https://www.pexels.com/photo/blooming-field-of-pink-flowers-under-blue-sky-28990136/',width:768,height:512},
+  cars:{src:'/images/pastel-cars.jpg',alt:'A row of vintage pastel-colored cars beside the sea',credit:'Tanya Barrow / Unsplash',source:'https://unsplash.com/photos/row-of-vintage-pastel-cars-by-the-water-ZrzygvnLl3s',width:1000,height:663},
+  print:{src:'/images/hiroshige-cherry.jpg',alt:'Hiroshige woodblock print of cherry blossoms and a boat on a blue river',credit:'Utagawa Hiroshige / The Met, Public Domain',source:'https://www.metmuseum.org/art/collection/search/36515',width:768,height:498},
+  blossom:{src:'/images/blossom-print.jpg',alt:'An antique woodblock print of people gathered to view cherry blossoms',credit:'Kitagawa Utamaro / The Met, Public Domain',source:'https://www.metmuseum.org/art/collection/search/37337',width:768,height:534},
+  poem:{src:'/images/spring-poem.jpg',alt:'An antique Japanese print of two figures walking beneath an umbrella',credit:'Suzuki Harunobu / The Met, Public Domain',source:'https://www.metmuseum.org/art/collection/search/45066',width:569,height:768},
+  cinema:{src:'/images/empty-theater-unsplash.jpg',alt:'Rows of empty cinema seats outlined in red light',credit:'Quentin Baret / Unsplash',source:'https://unsplash.com/photos/rows-of-empty-red-theater-seats-in-darkness-sxIgttmk0AY',width:1000,height:667},
+  racing:{src:'/images/vintage-racing-unsplash.jpg',alt:'A vintage racing car captured in monochrome motion blur',credit:'Jeff Cooper / Unsplash',source:'https://unsplash.com/photos/vintage-car-driving-on-a-track-with-motion-blur-hLiVn1ob7qg',width:1000,height:667},
+  desk:{src:'/images/late-night-desk-pexels.jpg',alt:'A late-night desk and glowing monitor showing one in the morning',credit:'Julien Bachelet / Pexels',source:'https://www.pexels.com/photo/black-digital-alarm-clock-at-1-00-880989/',width:1000,height:667},
+  road:{src:'/images/empty-road-unsplash.jpg',alt:'An empty blue-black road lit by a succession of streetlights',credit:'Ivan Baton / Unsplash',source:'https://unsplash.com/photos/empty-road-illuminated-by-streetlights-at-night-rPPs7ZEiGzg',width:667,height:1000},
+} satisfies Record<string,Asset>;
+export type Resource = { title:string; domain:string; url:string; description:string; category:'Look'|'Watch'|'Play'|'Make'|'Drive' };
+export const resources: Resource[] = [
+  {title:'The Public Domain Review',domain:'publicdomainreview.org',url:'https://publicdomainreview.org/',description:'Old illustrations, obscure manuscripts, and beautiful things that have wandered out of copyright.',category:'Look'},
+  {title:'WindowSwap',domain:'window-swap.com',url:'https://www.window-swap.com/',description:'Look out of somebody else’s window for a while. A tiny antidote to being in the same room.',category:'Look'},
+  {title:'Film Grab',domain:'film-grab.com',url:'https://film-grab.com/',description:'Film stills as a way of noticing how cinema uses light, composition and color.',category:'Watch'},
+  {title:'RacingCircuits.info',domain:'racingcircuits.info',url:'https://www.racingcircuits.info/',description:'Circuit maps, histories and all the wonderfully specific things that make a racetrack itself.',category:'Drive'},
+  {title:'Codrops',domain:'tympanus.net',url:'https://tympanus.net/codrops/',description:'Creative frontend experiments that make the browser feel less like an office application.',category:'Make'},
+  {title:'The Pudding',domain:'pudding.cool',url:'https://pudding.cool/',description:'Visual essays that turn curious questions into thoughtful interactive experiences.',category:'Look'},
+  {title:'Neal.fun',domain:'neal.fun',url:'https://neal.fun/',description:'Delightfully unnecessary interactive projects. A reminder that the internet can still be fun.',category:'Play'},
+  {title:'The Creative Independent',domain:'thecreativeindependent.com',url:'https://thecreativeindependent.com/',description:'Honest conversations with people who make things and try to sustain a creative life.',category:'Make'},
+];
+export type Note = {slug:string; kind:string; title:string; intro:string; body:string[]; accent:string; image?:Asset};
+export const notes: Note[] = [
+  {slug:'beautifully-unimportant',kind:'Essay',title:'On the beautifully unimportant',intro:'A case for things that do not have to earn their existence.',accent:'rose',image:art.clouds,body:[
+    'There is a peculiar expectation that every hour of the day ought to have an output. Reading becomes learning, walking becomes a wellness activity, hobbies become something to put on a résumé.',
+    'But there should be space for the beautifully unimportant: a conversation that wanders into nonsense, a picture of the sky, a movie that makes the walk home feel different.',
+    'This corner of the internet is an experiment in keeping some of those things. Nothing about it has to be efficient. It just has to be worth noticing.'
+  ]},
+  {slug:'computer-personality',kind:'Fragment',title:'The computer is not a personality. Allegedly.',intro:'The proposition is being tested.',accent:'lavender',body:[
+    'Build a little website. Make a button that is enjoyable to press. Spend an irresponsible amount of time choosing the right shade of pink.',
+    'Not every project needs a market. Some of them are reminders that making things can be pleasurable even when nobody asks you to make them.'
+  ]},
+  {slug:'things-without-posts',kind:'List',title:'Things that did not warrant a post',intro:'A small drawer of unfiled thoughts.',accent:'blue',body:[
+    'A conversation is often best just after someone says they should probably leave.',
+    'There is a particular joy in an impractically long way home.',
+    'A good movie can turn a normal street into closing credits.',
+    '“Quickly” has never made an estimate more accurate.'
+  ]},
+];
