@@ -6,9 +6,10 @@ import {ScrollExperience} from '@/components/ScrollExperience';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 import './editorial.css';
+import './organization.css';
 
 export const metadata:Metadata = {
-  title:{default:'usual_prakash — on being a person',template:'%s · usual_prakash'},
+  title:{default:'usual_prakash — personal website',template:'%s · usual_prakash'},
   description:'An independent personal corner of the web: notes, films, racing, software, photographs and things worth discovering.',
   openGraph:{title:'usual_prakash',description:'An independent personal journal.',type:'website'},
 };
@@ -18,6 +19,6 @@ export default function RootLayout({children}:{children:React.ReactNode}){
     <ScrollExperience/>
     <Navigation/>
     <main id="main-content" tabIndex={-1}>{children}</main>
-    <footer className="site-footer"><div className="footer-main"><div><Link href="/" className="footer-brand">usual<span>_</span>prakash.</Link><p>A personal journal. Absolutely no professional reason for it.</p></div><nav aria-label="Explore more">{rooms.map(r=><Link key={r.href} href={r.href}>{r.name}</Link>)}</nav></div><div className="footer-bottom"><span>© Ujjwal Prakash</span><a href="/image-credits.txt">Image & palette credits</a><a href="https://www.instagram.com/usual_prakash/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></div></footer>
+    <footer className="site-footer"><div className="footer-main"><div><Link href="/" className="footer-brand">usual<span>_</span>prakash.</Link><p>Thoughts, hobbies and good things on the internet.</p></div><nav aria-label="Explore more">{rooms.map(r=><Link key={r.href} href={r.href}>{r.name}</Link>)}<Link href="/posts">All entries</Link><Link href="/about">About</Link></nav></div><div className="footer-bottom"><span>© Ujjwal Prakash</span><a href="/image-credits.txt">Image & palette credits</a><a href="https://www.instagram.com/usual_prakash/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></div></footer>
   </body></html>;
 }

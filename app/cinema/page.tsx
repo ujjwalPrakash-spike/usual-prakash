@@ -1,12 +1,14 @@
 import type {Metadata} from 'next';
-import {art,resources} from '@/lib/content';
+import Link from 'next/link';
 import {Picture} from '@/components/Picture';
-import {PageIntro,NextRoom,ResourceRow} from '@/components/RoomElements';
-export const metadata:Metadata={title:'Cinema'};
-export default function Cinema(){
-  return <div className="route-page cinema-page">
-    <div className="screening-hero wrap"><PageIntro label="Cinema" title="House lights down." description="Two hours of somebody else's reality, then that strange walk back into the world."/><div className="screen-frame"><Picture asset={art.cinema} priority sizes="(max-width:720px) 100vw, 70vw"/></div><div className="screening-ticket"><span>Screening room</span><strong>Admit<br/>one.</strong><span>No particular film. All the feelings.</span></div></div>
-    <section className="wrap cinema-notes"><div><span className="small-label">The film notebook</span><h2>After the credits.</h2><p>Consider this a place for future film notes: the frames that stay with you, stories that change the way you see things, and the films worth revisiting. Film notes will grow here as the collection grows.</p></div><div className="cinema-resource"><span className="small-label">Worth exploring</span>{resources.filter(r=>r.category==='Watch').map(r=><ResourceRow key={r.url} resource={r}/>)}</div></section>
-    <div className="wrap"><NextRoom href="/garage" label="Racing" description="From moving pictures to moving machines."/></div>
-  </div>
+import {ResourceRow} from '@/components/RoomElements';
+import {PostList} from '@/components/PostList';
+import {art,resources} from '@/lib/content';
+export const metadata:Metadata={title:'Movies'};
+export default function Movies(){
+  return <div className="org-page movie-page"><div className="wrap">
+    <div className="org-crumb"><Link href="/">Home</Link> / Movies</div>
+    <div className="cinema-spread"><header className="org-heading"><h1>Movies.</h1><p>Film reviews, watchlists and thoughts about movies.</p></header><Picture asset={art.cinema} priority sizes="(max-width:760px) 95vw, 65vw"/></div>
+    <div className="org-two-sections"><section><h2>Movie notes</h2><PostList topic="Movies" empty="No reviews or watchlists published yet."/></section><section><h2>Film websites</h2>{resources.filter(r=>r.category==='Watch').map(r=><ResourceRow key={r.url} resource={r}/>)}</section></div>
+  </div></div>
 }

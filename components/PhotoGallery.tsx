@@ -19,12 +19,7 @@ export function PhotoGallery({photos}:{photos:Asset[]}){
     <figcaption>{asset.title&&<strong className="gallery-art-title">{asset.title}</strong>}<a href={asset.source} target="_blank" rel="noopener noreferrer">{asset.credit} ↗</a></figcaption>
   </figure>;
   return <>
-    <div className="gallery-grid">
-      <Reveal className="gallery-portrait">{frame(photos[0],0)}</Reveal>
-      <Reveal className="gallery-landscape">{frame(photos[1],1)}{frame(photos[2],2)}</Reveal>
-      <Reveal className="gallery-landscape lower">{frame(photos[3],3)}{frame(photos[4],4)}</Reveal>
-      <Reveal className="gallery-portrait">{frame(photos[5],5)}</Reveal>
-    </div>
+    <div className="org-gallery-grid">{photos.map((asset,index)=><Reveal key={asset.src}>{frame(asset,index)}</Reveal>)}</div>
     <dialog ref={dialog} className="photo-viewer" aria-label="Photograph viewer" data-lenis-prevent
       onClose={()=>{window.dispatchEvent(new Event("usual:overlay-close"));opener.current?.focus()}} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}
       onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}}}>

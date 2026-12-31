@@ -1,13 +1,11 @@
 import type {Metadata} from 'next';
-import {art} from '@/lib/content';
-import {Picture} from '@/components/Picture';
-import {PageIntro,NextRoom} from '@/components/RoomElements';
-import {ShelfFilter} from '@/components/ShelfFilter';
-export const metadata:Metadata={title:'Web discoveries'};
-export default function Shelf(){
- return <div className="route-page shelf-page"><div className="wrap">
-   <div className="shelf-hero"><PageIntro label="Web discoveries" title="Good things online." description="Discover little websites, wonderful archives, interactive experiments and ways to lose an hour on the internet."/><div className="shelf-art"><Picture asset={art.blossom} priority sizes="(max-width:720px) 100vw, 35vw"/><span>A corner of the web worth getting lost in.</span></div></div>
-   <ShelfFilter/>
-   <NextRoom href="/frames" label="Image archive" description="Stop looking at links. Look at a picture instead."/>
- </div></div>
+import Link from 'next/link';
+import {EntryArchive} from '@/components/EntryArchive';
+export const metadata:Metadata={title:'Links'};
+export default function Links(){
+  return <div className="org-page links-page"><div className="wrap">
+    <div className="org-crumb"><Link href="/">Home</Link> / Links</div>
+    <header className="org-heading"><h1>Good links.</h1><p>Interesting websites, art archives, games and other things worth finding on the internet.</p></header>
+    <EntryArchive websitesOnly/>
+  </div></div>
 }

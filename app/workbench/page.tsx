@@ -1,13 +1,16 @@
 import type {Metadata} from 'next';
-import {art,resources} from '@/lib/content';
-import {Picture} from '@/components/Picture';
-import {PageIntro,ResourceRow,NextRoom} from '@/components/RoomElements';
+import Link from 'next/link';
+import {resources} from '@/lib/content';
+import {ResourceRow} from '@/components/RoomElements';
+import {PostList} from '@/components/PostList';
+import {notes} from '@/lib/content';
 export const metadata:Metadata={title:'Software'};
-export default function Workbench(){
- return <div className="route-page workbench-page"><div className="wrap">
-  <div className="workbench-hero"><PageIntro label="Software" title="Making stuff." description="Software as a way to experiment, make life a little better, and occasionally cause a few new problems."/><Picture asset={art.desk} className="workbench-photo" priority sizes="(max-width:720px) 100vw, 45vw"/></div>
-  <section className="workbench-projects"><div className="project-heading"><span className="small-label">Things being made</span><h2>The project drawer.</h2></div><div className="project-stack"><article><span>In progress · This website</span><h3>usual_prakash</h3><p>A personal anthology, built as a creative experiment with Next.js.</p><a href="https://github.com/ujjwalPrakash-spike/usual-prakash" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></article><article><span>Things to come</span><h3>Small experiments</h3><p>A place for future creative coding, tools, strange ideas and projects that aren't meant for a résumé.</p></article></div></section>
-  <section className="workbench-resources"><div><span className="small-label">Inspiration</span><h2>Making on the web.</h2></div><div>{resources.filter(r=>r.category==='Make').map(r=><ResourceRow key={r.url} resource={r}/>)}</div></section>
-  <NextRoom href="/notebook" label="Notebook" description="Put the computer away for a while."/>
- </div></div>
+export default function Software(){
+  return <div className="org-page software-page"><div className="wrap">
+    <div className="org-crumb"><Link href="/">Home</Link> / Software</div>
+    <header className="org-heading"><h1>Software<span>.</span></h1><p>Side projects, programming and things I build for fun.</p></header>
+    <section className="projects-area" id="projects"><h2>Projects</h2><a className="project-row" href="https://github.com/ujjwalPrakash-spike/usual-prakash" target="_blank" rel="noopener noreferrer"><div className="project-wordmark" aria-hidden="true">u<span>_</span>p.</div><div><span>Next.js · TypeScript</span><h3>usual_prakash</h3><p>The source code for the website you’re looking at.</p><strong>View on GitHub ↗</strong></div></a></section>
+    {notes.some(note=>note.topic==='Software'&&note.status==='published')&&<section className="software-resources"><h2>Posts</h2><PostList topic="Software"/></section>}
+    <section className="software-resources"><h2>Useful websites</h2>{resources.filter(r=>r.category==='Make').map(r=><ResourceRow key={r.url} resource={r}/>)}</section>
+  </div></div>
 }

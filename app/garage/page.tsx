@@ -1,13 +1,14 @@
 import type {Metadata} from 'next';
+import Link from 'next/link';
 import {art,resources} from '@/lib/content';
 import {Picture} from '@/components/Picture';
-import {PageIntro,ResourceRow,NextRoom} from '@/components/RoomElements';
+import {ResourceRow} from '@/components/RoomElements';
+import {PostList} from '@/components/PostList';
 export const metadata:Metadata={title:'Racing'};
-export default function Garage(){
-  return <div className="route-page garage-page"><div className="wrap">
-    <div className="garage-top"><PageIntro label="Racing" title="Going in circles." description="Racing, roads, beautiful machines and an inexplicable desire for one more lap."/><span className="garage-aside">A slow website about fast things.</span></div>
-    <div className="garage-contact-strip" aria-label="A motoring contact sheet"><Picture asset={art.cars} className="garage-cover" priority sizes="(max-width:720px) 100vw, 60vw"/><Picture asset={art.racing} className="garage-cover racing-print" sizes="(max-width:720px) 80vw, 34vw"/></div>
-    <div className="garage-spread"><Picture asset={art.road}/><div><span className="small-label">The obsession</span><h2>One more lap.</h2><p>The appeal of racing isn't just speed. It's the endlessly repeatable pursuit of precision: a little less hesitation, a better line, a corner understood slightly differently.</p><div className="garage-resource">{resources.filter(r=>r.category==='Drive').map(r=><ResourceRow key={r.url} resource={r}/>)}</div></div></div>
-    <NextRoom href="/workbench" label="Software" description="Another kind of going in circles."/>
+export default function Racing(){
+  return <div className="org-page racing-page"><div className="wrap">
+    <div className="org-crumb"><Link href="/">Home</Link> / Racing</div>
+    <div className="racing-spread"><header className="org-heading"><h1>Racing.</h1><p>Cars, sim racing, motorsport and circuits.</p></header><Picture asset={art.racing} priority sizes="(max-width:760px) 95vw, 75vw"/></div>
+    <div className="org-two-sections"><section><h2>Sim racing & cars</h2><PostList topic="Racing" empty="No racing posts published yet."/></section><section><h2>Racing websites</h2>{resources.filter(r=>r.category==='Drive').map(r=><ResourceRow key={r.url} resource={r}/>)}</section></div>
   </div></div>
 }

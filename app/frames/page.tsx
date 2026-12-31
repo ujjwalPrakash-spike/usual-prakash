@@ -1,14 +1,15 @@
 import type {Metadata} from 'next';
+import Link from 'next/link';
 import {art} from '@/lib/content';
-import {Picture} from '@/components/Picture';
-import {PageIntro,NextRoom} from '@/components/RoomElements';
-import { PhotoGallery } from '@/components/PhotoGallery';
-export const metadata:Metadata={title:'Image archive'};
-export default function Frames(){
-  return <div className="route-page frames-page"><div className="wrap">
-    <div className="frames-hero"><PageIntro label="Image archive" title="Look a little longer." description="A small collection of beautiful pictures and art from elsewhere. All photographs and works are credited to their creators."/><Picture asset={art.dusk} className="frames-opening" priority sizes="(max-width:720px) 100vw, 50vw"/></div>
-    <div className="gallery-intro"><span className="small-label">Found photographs & public-domain prints</span><h2>Spring, and other diversions.</h2><p>Three Japanese woodblock prints about spring and looking at people, alongside photographs of quiet skies and flowers. These are curated works, not my own photographs.</p></div>
-    <PhotoGallery photos={[art.poem,art.print,art.blossom,art.clouds,art.field,art.flowers]}/>
-    <NextRoom href="/cinema" label="Cinema" description="The really big screen."/>
+import {PhotoGallery} from '@/components/PhotoGallery';
+import {Reveal} from '@/components/Motion';
+export const metadata:Metadata={title:'Art'};
+export default function Art(){
+  return <div className="org-page art-page"><div className="wrap">
+    <div className="org-crumb"><Link href="/">Home</Link> / Art</div>
+    <header className="org-heading"><h1>Art & <em>photos.</em></h1><p>A collection of art and photography from around the web. Every image is credited.</p></header>
+    <nav className="art-jump" aria-label="Art collections"><a href="#prints">Woodblock prints ↓</a><a href="#photos">Photography ↓</a></nav>
+    <section className="art-collection" id="prints"><Reveal><div className="collection-heading"><h2>Japanese woodblock prints</h2><p>Public-domain works from The Metropolitan Museum of Art.</p></div></Reveal><PhotoGallery photos={[art.print,art.blossom,art.poem]}/></section>
+    <section className="art-collection" id="photos"><Reveal><div className="collection-heading"><h2>Photography</h2><p>Selected photographs from Pexels and Unsplash.</p></div></Reveal><PhotoGallery photos={[art.clouds,art.dusk,art.flowers,art.field,art.cars,art.road]}/></section>
   </div></div>
 }

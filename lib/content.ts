@@ -1,11 +1,11 @@
 export type Room = { href: string; name: string; descriptor: string; number: string; color: string };
 export const rooms: Room[] = [
-  {href:'/notebook', name:'Notebook', descriptor:'Half-formed thoughts & things worth saying.', number:'01', color:'#f3dbdf'},
-  {href:'/shelf', name:'Web discoveries', descriptor:'Good corners of the very strange internet.', number:'02', color:'#eddfd1'},
-  {href:'/frames', name:'Image archive', descriptor:'Pictures, art and moments to look at twice.', number:'03', color:'#d5e3e8'},
-  {href:'/cinema', name:'Cinema', descriptor:'Films, feelings and the after-credits walk.', number:'04', color:'#e5ccd5'},
-  {href:'/garage', name:'Racing', descriptor:'Fast things. Slow Sunday drives. Entropy.', number:'05', color:'#e0e8e0'},
-  {href:'/workbench', name:'Software', descriptor:'Software and making unnecessary things.', number:'06', color:'#e2ddea'},
+  {href:'/notebook', name:'Writing', descriptor:'Diary entries, essays and short thoughts.', number:'01', color:'#f5dadf'},
+  {href:'/cinema', name:'Movies', descriptor:'Films, reviews and watchlists.', number:'02', color:'#e8cdd4'},
+  {href:'/garage', name:'Racing', descriptor:'Sim racing, cars and circuits.', number:'03', color:'#d6e2dd'},
+  {href:'/workbench', name:'Software', descriptor:'Side projects and things I build.', number:'04', color:'#e7ddea'},
+  {href:'/frames', name:'Art', descriptor:'Photography and art from around the web.', number:'05', color:'#d6e4eb'},
+  {href:'/shelf', name:'Links', descriptor:'Interesting websites worth visiting.', number:'06', color:'#ecdfc9'},
 ];
 export type Asset = {title?:string;src:string; alt:string; credit:string; source:string; width:number; height:number};
 export const art = {
@@ -24,30 +24,46 @@ export const art = {
 } satisfies Record<string,Asset>;
 export type Resource = { title:string; domain:string; url:string; description:string; category:'Look'|'Watch'|'Play'|'Make'|'Drive' };
 export const resources: Resource[] = [
-  {title:'The Public Domain Review',domain:'publicdomainreview.org',url:'https://publicdomainreview.org/',description:'Old illustrations, obscure manuscripts, and beautiful things that have wandered out of copyright.',category:'Look'},
-  {title:'WindowSwap',domain:'window-swap.com',url:'https://www.window-swap.com/',description:'Look out of somebody else’s window for a while. A tiny antidote to being in the same room.',category:'Look'},
-  {title:'Film Grab',domain:'film-grab.com',url:'https://film-grab.com/',description:'Film stills as a way of noticing how cinema uses light, composition and color.',category:'Watch'},
-  {title:'RacingCircuits.info',domain:'racingcircuits.info',url:'https://www.racingcircuits.info/',description:'Circuit maps, histories and all the wonderfully specific things that make a racetrack itself.',category:'Drive'},
-  {title:'Codrops',domain:'tympanus.net',url:'https://tympanus.net/codrops/',description:'Creative frontend experiments that make the browser feel less like an office application.',category:'Make'},
-  {title:'The Pudding',domain:'pudding.cool',url:'https://pudding.cool/',description:'Visual essays that turn curious questions into thoughtful interactive experiences.',category:'Look'},
-  {title:'Neal.fun',domain:'neal.fun',url:'https://neal.fun/',description:'Delightfully unnecessary interactive projects. A reminder that the internet can still be fun.',category:'Play'},
-  {title:'The Creative Independent',domain:'thecreativeindependent.com',url:'https://thecreativeindependent.com/',description:'Honest conversations with people who make things and try to sustain a creative life.',category:'Make'},
+  {title:'The Public Domain Review',domain:'publicdomainreview.org',url:'https://publicdomainreview.org/',description:'Public-domain art, historical illustrations and manuscripts.',category:'Look'},
+  {title:'WindowSwap',domain:'window-swap.com',url:'https://www.window-swap.com/',description:'Watch videos of the view from windows around the world.',category:'Look'},
+  {title:'Film Grab',domain:'film-grab.com',url:'https://film-grab.com/',description:'A searchable collection of film stills.',category:'Watch'},
+  {title:'RacingCircuits.info',domain:'racingcircuits.info',url:'https://www.racingcircuits.info/',description:'Track maps and the history of racing circuits worldwide.',category:'Drive'},
+  {title:'Codrops',domain:'tympanus.net',url:'https://tympanus.net/codrops/',description:'Creative web design tutorials and frontend experiments.',category:'Make'},
+  {title:'The Pudding',domain:'pudding.cool',url:'https://pudding.cool/',description:'Interactive data-driven essays.',category:'Look'},
+  {title:'Neal.fun',domain:'neal.fun',url:'https://neal.fun/',description:'Playful interactive experiments and browser games.',category:'Play'},
+  {title:'The Creative Independent',domain:'thecreativeindependent.com',url:'https://thecreativeindependent.com/',description:'Interviews and practical advice from artists and creative people.',category:'Make'},
 ];
-export type Note = {slug:string; kind:string; title:string; intro:string; body:string[]; accent:string; image?:Asset};
+export type Note = {slug:string; status:'draft'|'published'; topic?:'Writing'|'Movies'|'Racing'|'Software'; kind:string; title:string; intro:string; body:string[]; accent:string; image?:Asset};
 export const notes: Note[] = [
-  {slug:'beautifully-unimportant',kind:'Essay',title:'On the beautifully unimportant',intro:'A case for things that do not have to earn their existence.',accent:'rose',image:art.clouds,body:[
+  {slug:'beautifully-unimportant',status:'draft',kind:'Essay',title:'Why hobbies matter',intro:'A short essay about doing things just for enjoyment.',accent:'rose',body:[
     'There is a peculiar expectation that every hour of the day ought to have an output. Reading becomes learning, walking becomes a wellness activity, hobbies become something to put on a résumé.',
     'But there should be space for the beautifully unimportant: a conversation that wanders into nonsense, a picture of the sky, a movie that makes the walk home feel different.',
     'This corner of the internet is an experiment in keeping some of those things. Nothing about it has to be efficient. It just has to be worth noticing.'
   ]},
-  {slug:'computer-personality',kind:'Fragment',title:'The computer is not a personality. Allegedly.',intro:'The proposition is being tested.',accent:'lavender',body:[
+  {slug:'computer-personality',status:'draft',kind:'Fragment',title:'Building things for fun',intro:'A short thought about making side projects.',accent:'lavender',body:[
     'Build a little website. Make a button that is enjoyable to press. Spend an irresponsible amount of time choosing the right shade of pink.',
     'Not every project needs a market. Some of them are reminders that making things can be pleasurable even when nobody asks you to make them.'
   ]},
-  {slug:'things-without-posts',kind:'List',title:'Things that did not warrant a post',intro:'A small drawer of unfiled thoughts.',accent:'blue',body:[
+  {slug:'things-without-posts',status:'draft',kind:'List',title:'Four small observations',intro:'A list of everyday thoughts.',accent:'blue',body:[
     'A conversation is often best just after someone says they should probably leave.',
     'There is a particular joy in an impractically long way home.',
     'A good movie can turn a normal street into closing credits.',
     '“Quickly” has never made an estimate more accurate.'
   ]},
 ];
+
+export const resourceTopics: Record<Resource['category'], string> = {
+  Look:'Art', Watch:'Movies', Play:'Games', Make:'Software', Drive:'Racing'
+};
+export type Entry = {
+  id:string; title:string; description:string; topic:string; type:'Draft'|'Post'|'Collection'|'Project'|'Website';
+  href:string; external?:boolean;
+};
+export const archiveEntries:Entry[] = [
+  {id:'usual-site', title:'usual_prakash', description:'The Next.js source code for this personal website.', topic:'Software',type:'Project',href:'/workbench#projects'},
+  {id:'woodblock-prints',title:'Japanese woodblock prints',description:'Three public-domain prints from The Metropolitan Museum of Art.',topic:'Art',type:'Collection',href:'/frames#prints'},
+  {id:'photographs',title:'Photography from around the web',description:'A small collection of credited photographs.',topic:'Art',type:'Collection',href:'/frames#photos'},
+  ...resources.map((resource):Entry=>({id:resource.domain,title:resource.title,description:resource.description,topic:resourceTopics[resource.category],type:'Website',href:resource.url,external:true})),
+  ...notes.map((note):Entry=>({id:note.slug,title:note.title,description:note.intro,topic:note.topic??'Writing',type:note.status==='draft'?'Draft':'Post',href:'/notebook/'+note.slug})),
+];
+export const discoverableEntries=archiveEntries.filter(entry=>entry.type!=='Draft');
