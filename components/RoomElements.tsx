@@ -10,11 +10,11 @@ export function RoomList({compact=false}:{compact?:boolean}) {
     </Link>)}</div>;
 }
 export function PageIntro({label,title,description,children}:{label:string;title:string;description?:string;children?:React.ReactNode}) {
-  return <section className="page-intro"><div className="page-crumb"><Link href="/">The room</Link><span aria-hidden="true">/</span><span>{label}</span></div><h1>{title}</h1>{description&&<p>{description}</p>}{children}</section>;
+  return <section className="page-intro"><div className="page-crumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>{label}</span></div><h1>{title}</h1>{description&&<p>{description}</p>}{children}</section>;
 }
 export function ResourceRow({resource}:{resource:Resource}) {
   return <a className="resource-row" href={resource.url} target="_blank" rel="noopener noreferrer"><div className="resource-category">{resource.category}</div><div><h3>{resource.title}</h3><p>{resource.description}</p><small>{resource.domain}</small></div><span className="resource-arrow" aria-hidden="true">↗</span><span className="sr-only">Opens in a new tab</span></a>;
 }
 export function NextRoom({href,label,description}:{href:string;label:string;description:string}) {
-  return <Reveal className="next-room"><div><span className="small-label">A different corner</span><Link href={href}>{label}<span aria-hidden="true"> →</span></Link><p>{description}</p></div><Link href="/" className="return-link">Back to the room</Link></Reveal>;
+  return <Reveal className="next-room"><div><span className="small-label">Keep exploring</span><Link href={href}>{label}<span aria-hidden="true"> →</span></Link><p>{description}</p></div><Link href="/" className="return-link">Back to the anthology</Link></Reveal>;
 }

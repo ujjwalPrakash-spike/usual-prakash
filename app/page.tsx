@@ -1,49 +1,39 @@
 import Link from 'next/link';
-import { art } from '@/lib/content';
-import { Picture } from '@/components/Picture';
-import { Scene,Reveal } from '@/components/Motion';
-import { RoomDirectory } from '@/components/RoomDirectory';
-import { Wander } from '@/components/Wander';
+import {art,notes,resources,rooms} from '@/lib/content';
+import {Picture} from '@/components/Picture';
+import {Reveal} from '@/components/Motion';
+import {EditorialReel} from '@/components/EditorialReel';
+
+const indexNames=['Notebook','Web discoveries','Image archive','Cinema','Racing','Software'];
+const archiveImages=[art.road,art.print,art.dusk,art.cinema,art.racing,art.desk];
 
 export default function Home(){
-  return <div className="home-page">
-    <section className="home-hero wrap" aria-labelledby="home-title">
-      <div className="hero-copy">
-        <span className="hello-label"><span aria-hidden="true" className="hello-dot"/> Hello, I'm Ujjwal.</span>
-        <h1 id="home-title" aria-label="a little room for everything."><span className="hero-line"><span>a little</span></span><span className="hero-line"><span>room for</span></span><span className="hero-line hero-line-accent"><em>everything.</em></span></h1>
-      </div>
-      <Scene>
-        <div className="scene-architecture" aria-hidden="true"><div className="scene-wall"/><div className="scene-sill"/></div>
-        <Link href="/frames" className="scene-window" aria-label="Enter the window, photographs and art">
-          <div className="window-inner"><Picture asset={art.clouds} priority credit={false} sizes="(max-width: 720px) 72vw, 35vw"/></div>
-          <span className="object-tag window-tag">the window <span aria-hidden="true">→</span></span>
-        </Link>
-        <Link href="/notebook" className="scene-note" aria-label="Open the notebook">
-          <span className="note-top">TODAY’S PLAN</span><span>Exist.<br/>Etcetera.</span><span className="note-bottom">the notebook →</span>
-        </Link>
-        <Link href="/garage" className="scene-car" aria-label="Visit the garage">
-          <Picture asset={art.cars} priority credit={false} sizes="(max-width: 720px) 48vw, 26vw"/>
-          <span className="object-tag car-tag">the garage <span aria-hidden="true">→</span></span>
-        </Link>
-        <Link href="/frames" className="scene-flower" aria-label="Browse the photo collection">
-          <Picture asset={art.flowers} credit={false} sizes="(max-width: 720px) 28vw, 15vw"/>
-        </Link>
-        <div className="scene-sparkle" aria-hidden="true">✳</div>
-        <span className="scene-credit">Real photographs. <Link href="/image-credits.txt">Image sources.</Link></span>
-      </Scene>
-      <div className="hero-content">
-        <p>A place for things I like, things I make, things I watch, and things I cannot stop thinking about.</p>
-        <div className="hero-actions"><a className="primary-link" href="#room-index">Explore the room <span aria-hidden="true">↓</span></a><Wander/></div>
-        <nav className="hero-doors" aria-label="A few places to start"><Link href="/notebook">Notebook <span aria-hidden="true">↗</span></Link><Link href="/frames">Window <span aria-hidden="true">↗</span></Link><Link href="/shelf">Shelf <span aria-hidden="true">↗</span></Link></nav>
+  return <div className="anthology-home">
+    <header className="publication wrap">
+      <div className="publication-kicker"><span>An independent personal journal</span><span>Ujjwal Prakash <span aria-hidden="true">/</span> <a href="https://www.instagram.com/usual_prakash/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></span></div>
+      <h1 className="publication-title" id="home-title" aria-label="usual prakash"><span>usual<span className="publication-underscore">_</span></span><em>prakash.</em></h1>
+      <div className="publication-deck"><p>On being a person, more or less.</p><span>Thoughts, pictures, hobbies & things worth keeping.</span></div>
+      <EditorialReel/>
+    </header>
+    <section className="anthology-statement" aria-label="About this journal">
+      <div className="wrap statement-layout"><span className="statement-mark" aria-hidden="true">✳</span><Reveal><blockquote>“I like hanging out with folks, racing, software, movies <em>in that order.</em>”</blockquote><Link href="/about">A little about me <span aria-hidden="true">↗</span></Link></Reveal></div>
+    </section>
+    <section className="editorial-entries wrap" aria-labelledby="entries-heading">
+      <div className="editorial-section-head"><h2 id="entries-heading">Things <em>worth keeping.</em></h2><span>Writing & visual collections</span></div>
+      <div className="feature-spread">
+        <article className="feature-main"><Link href={'/notebook/'+notes[0].slug} className="feature-image-link" aria-label={'Read draft: '+notes[0].title}><Picture asset={art.clouds} credit={false} sizes="(max-width:720px) 100vw, 58vw"/><span aria-hidden="true">↗</span></Link><div className="feature-caption"><span>Notebook · Sample essay</span><a href={art.clouds.source} target="_blank" rel="noopener noreferrer">{art.clouds.credit} ↗</a></div><Link href={'/notebook/'+notes[0].slug}><h3>{notes[0].title}</h3></Link><p>{notes[0].intro}</p></article>
+        <article className="feature-secondary"><Link href="/frames" className="feature-image-link" aria-label="View the image archive"><Picture asset={art.poem} credit={false} sizes="(max-width:720px) 100vw, 33vw"/><span aria-hidden="true">↗</span></Link><div className="feature-caption"><span>Image archive · Art</span><a href={art.poem.source} target="_blank" rel="noopener noreferrer">The Met ↗</a></div><Link href="/frames"><h3>Spring, and other diversions.</h3></Link><p>Japanese prints, flowers and the art of looking.</p></article>
       </div>
     </section>
-    <section className="room-index" id="room-index">
-      <RoomDirectory/>
+    <section className="anthology-index" id="archive" aria-labelledby="archive-title">
+      <div className="wrap">
+        <div className="editorial-section-head"><h2 id="archive-title">The <em>index.</em></h2><span>Six different corners of this site</span></div>
+        <div className="index-entries">{rooms.map((room,i)=><Link href={room.href} key={room.href} className="index-entry"><span className="index-entry-title">{indexNames[i]}</span><span className="index-entry-description">{room.descriptor}</span><div className="index-entry-picture"><Picture asset={archiveImages[i]} credit={false} sizes="120px"/></div><span className="index-entry-arrow" aria-hidden="true">↗</span></Link>)}</div>
+      </div>
     </section>
-    <section className="discovery-section wrap">
-      <div className="discovery-art"><Picture asset={art.print} sizes="(max-width: 720px) 100vw, 49vw"/></div>
-      <Reveal className="discovery-copy"><span className="small-label">Found on the internet</span><h2>The world is full of <em>good stuff.</em></h2><p>Beautiful archives, strange projects, films and delightful little sites. I've made a shelf for some of them.</p><Link href="/shelf" className="text-link">Browse the shelf <span aria-hidden="true">→</span></Link></Reveal>
+    <section className="editorial-found wrap">
+      <div className="editorial-section-head"><h2>The good <em>internet.</em></h2><Link href="/shelf" className="text-link">All discoveries ↗</Link></div>
+      <div className="found-entries">{resources.slice(0,3).map(resource=><a href={resource.url} target="_blank" rel="noopener noreferrer" key={resource.url}><span>{resource.category}</span><h3>{resource.title}<span aria-hidden="true">↗</span></h3><p>{resource.description}</p></a>)}</div>
     </section>
-    <section className="home-signoff"><div className="wrap"><span className="small-label">A small truth</span><p>“I like hanging out with folks, racing, software, movies <em>in that order.</em>”</p><Link href="/about" className="text-link">A bit about me</Link></div></section>
-  </div>;
+  </div>
 }

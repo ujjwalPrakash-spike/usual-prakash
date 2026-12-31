@@ -16,7 +16,7 @@ export function PhotoGallery({photos}:{photos:Asset[]}){
       <Image src={asset.src} alt={asset.alt} width={asset.width} height={asset.height} sizes="(max-width:720px) 90vw, 45vw"/>
       <span className="gallery-enlarge" aria-hidden="true">↗</span>
     </button>
-    <figcaption><a href={asset.source} target="_blank" rel="noopener noreferrer">{asset.credit} ↗</a></figcaption>
+    <figcaption>{asset.title&&<strong className="gallery-art-title">{asset.title}</strong>}<a href={asset.source} target="_blank" rel="noopener noreferrer">{asset.credit} ↗</a></figcaption>
   </figure>;
   return <>
     <div className="gallery-grid">
@@ -30,8 +30,8 @@ export function PhotoGallery({photos}:{photos:Asset[]}){
       onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}}}>
       <div className="viewer-inner">
         <div className="viewer-top"><span aria-live="polite">{selected+1} / {photos.length}<span className="sr-only"> — {photo.alt}</span></span><button type="button" autoFocus onClick={()=>dialog.current?.close()}>Close <span aria-hidden="true">×</span></button></div>
-        <div className="viewer-stage" key={photo.src}><Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} sizes="90vw"/></div>
-        <div className="viewer-bottom"><button type="button" aria-label="Previous photograph" onClick={()=>step(-1)}>←</button><a href={photo.source} target="_blank" rel="noopener noreferrer">{photo.credit} ↗</a><button type="button" aria-label="Next photograph" onClick={()=>step(1)}>→</button></div>
+        <div className="viewer-stage" key={photo.src}><Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} sizes="90vw" loading="eager"/></div>
+        <div className="viewer-bottom"><button type="button" aria-label="Previous photograph" onClick={()=>step(-1)}>←</button><a href={photo.source} target="_blank" rel="noopener noreferrer">{photo.title?photo.title+" · ":""}{photo.credit} ↗</a><button type="button" aria-label="Next photograph" onClick={()=>step(1)}>→</button></div>
       </div>
     </dialog>
   </>;
