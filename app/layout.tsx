@@ -7,6 +7,7 @@ import 'lenis/dist/lenis.css';
 import './globals.css';
 import './editorial.css';
 import './organization.css';
+import './living.css';
 
 export const metadata:Metadata = {
   title:{default:'usual_prakash — personal website',template:'%s · usual_prakash'},
