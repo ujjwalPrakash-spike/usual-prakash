@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { art } from '@/lib/content';
 import { Picture } from '@/components/Picture';
 import { Scene,Reveal } from '@/components/Motion';
-import { RoomList } from '@/components/RoomElements';
+import { RoomDirectory } from '@/components/RoomDirectory';
 import { Wander } from '@/components/Wander';
 
 export default function Home(){
@@ -10,7 +10,7 @@ export default function Home(){
     <section className="home-hero wrap" aria-labelledby="home-title">
       <div className="hero-copy">
         <span className="hello-label"><span aria-hidden="true" className="hello-dot"/> Hello, I'm Ujjwal.</span>
-        <h1 id="home-title">a little room<br/>for <em>everything.</em></h1>
+        <h1 id="home-title" aria-label="a little room for everything."><span className="hero-line"><span>a little</span></span><span className="hero-line"><span>room for</span></span><span className="hero-line hero-line-accent"><em>everything.</em></span></h1>
       </div>
       <Scene>
         <div className="scene-architecture" aria-hidden="true"><div className="scene-wall"/><div className="scene-sill"/></div>
@@ -34,13 +34,11 @@ export default function Home(){
       <div className="hero-content">
         <p>A place for things I like, things I make, things I watch, and things I cannot stop thinking about.</p>
         <div className="hero-actions"><a className="primary-link" href="#room-index">Explore the room <span aria-hidden="true">↓</span></a><Wander/></div>
+        <nav className="hero-doors" aria-label="A few places to start"><Link href="/notebook">Notebook <span aria-hidden="true">↗</span></Link><Link href="/frames">Window <span aria-hidden="true">↗</span></Link><Link href="/shelf">Shelf <span aria-hidden="true">↗</span></Link></nav>
       </div>
     </section>
     <section className="room-index" id="room-index">
-      <div className="wrap index-layout">
-        <Reveal className="index-heading"><span className="small-label">The room directory</span><h2>Make yourself<br/><em>at home.</em></h2><p>Six little doors. None of them lead to LinkedIn.</p></Reveal>
-        <RoomList/>
-      </div>
+      <RoomDirectory/>
     </section>
     <section className="discovery-section wrap">
       <div className="discovery-art"><Picture asset={art.print} sizes="(max-width: 720px) 100vw, 49vw"/></div>

@@ -29,7 +29,7 @@ export function Navigation() {
     <button type="button" className="rooms-button" ref={toggle} aria-expanded={open} aria-controls="room-menu" onClick={()=>setOpen(v=>!v)}>
       {open?'Close rooms':'All rooms'}<span className={'menu-mark '+(open?'is-open':'')} aria-hidden="true"><i/><i/></span>
     </button>
-    <nav className="room-menu" id="room-menu" aria-label="All rooms" hidden={!open}>
+    <nav className="room-menu" id="room-menu" aria-label="All rooms" data-lenis-prevent hidden={!open}>
       <Link href="/" aria-current={active('/')?'page':undefined} className="menu-home">The room <small>Home</small></Link>
       {rooms.map(room=><Link href={room.href} key={room.href} aria-current={active(room.href)?'page':undefined}><span>{room.name}</span><small>{room.descriptor}</small></Link>)}
       <Link href="/about" aria-current={active('/about')?'page':undefined}>About<small>Ujjwal Prakash</small></Link>
