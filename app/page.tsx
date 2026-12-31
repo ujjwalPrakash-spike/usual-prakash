@@ -4,7 +4,6 @@ import {Picture} from '@/components/Picture';
 import {Reveal} from '@/components/Motion';
 import {EditorialReel} from '@/components/EditorialReel';
 
-const indexNames=['Notebook','Web discoveries','Image archive','Cinema','Racing','Software'];
 const archiveImages=[art.road,art.print,art.dusk,art.cinema,art.racing,art.desk];
 
 export default function Home(){
@@ -28,7 +27,7 @@ export default function Home(){
     <section className="anthology-index" id="archive" aria-labelledby="archive-title">
       <div className="wrap">
         <div className="editorial-section-head"><h2 id="archive-title">The <em>index.</em></h2><span>Six different corners of this site</span></div>
-        <div className="index-entries">{rooms.map((room,i)=><Link href={room.href} key={room.href} className="index-entry"><span className="index-entry-title">{indexNames[i]}</span><span className="index-entry-description">{room.descriptor}</span><div className="index-entry-picture"><Picture asset={archiveImages[i]} credit={false} sizes="120px"/></div><span className="index-entry-arrow" aria-hidden="true">↗</span></Link>)}</div>
+        <div className="index-entries">{rooms.map((room,i)=><Link href={room.href} key={room.href} className="index-entry"><span className="index-entry-title">{room.name}</span><span className="index-entry-description">{room.descriptor}</span><div className="index-entry-picture"><Picture asset={archiveImages[i]} credit={false} sizes="120px"/></div><span className="index-entry-arrow" aria-hidden="true">↗</span></Link>)}</div>
       </div>
     </section>
     <section className="editorial-found wrap">

@@ -1,11 +1,11 @@
 export type Room = { href: string; name: string; descriptor: string; number: string; color: string };
 export const rooms: Room[] = [
-  {href:'/notebook', name:'The notebook', descriptor:'Half-formed thoughts & things worth saying.', number:'01', color:'#f3dbdf'},
-  {href:'/shelf', name:'The shelf', descriptor:'Good corners of the very strange internet.', number:'02', color:'#eddfd1'},
-  {href:'/frames', name:'The window', descriptor:'Pictures, art and moments to look at twice.', number:'03', color:'#d5e3e8'},
-  {href:'/cinema', name:'Screening room', descriptor:'Films, feelings and the after-credits walk.', number:'04', color:'#e5ccd5'},
-  {href:'/garage', name:'The garage', descriptor:'Fast things. Slow Sunday drives. Entropy.', number:'05', color:'#e0e8e0'},
-  {href:'/workbench', name:'The workbench', descriptor:'Software and making unnecessary things.', number:'06', color:'#e2ddea'},
+  {href:'/notebook', name:'Notebook', descriptor:'Half-formed thoughts & things worth saying.', number:'01', color:'#f3dbdf'},
+  {href:'/shelf', name:'Web discoveries', descriptor:'Good corners of the very strange internet.', number:'02', color:'#eddfd1'},
+  {href:'/frames', name:'Image archive', descriptor:'Pictures, art and moments to look at twice.', number:'03', color:'#d5e3e8'},
+  {href:'/cinema', name:'Cinema', descriptor:'Films, feelings and the after-credits walk.', number:'04', color:'#e5ccd5'},
+  {href:'/garage', name:'Racing', descriptor:'Fast things. Slow Sunday drives. Entropy.', number:'05', color:'#e0e8e0'},
+  {href:'/workbench', name:'Software', descriptor:'Software and making unnecessary things.', number:'06', color:'#e2ddea'},
 ];
 export type Asset = {title?:string;src:string; alt:string; credit:string; source:string; width:number; height:number};
 export const art = {

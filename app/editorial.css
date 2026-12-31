@@ -201,3 +201,7 @@ body{background:var(--paper);color:var(--ink)}
 .viewer-stage{min-height:clamp(200px,65dvh,650px);align-content:center}
 .viewer-stage img{max-height:min(65dvh,650px)}
 @media(max-width:720px){.publication-title{padding-bottom:.035em}.viewer-stage{min-height:clamp(180px,61dvh,550px)}.viewer-stage img{max-height:61dvh}}
+/* Open menu is fully opaque. Avoid a long transition on actionable text. */
+.room-menu{animation:editorial-menu-in .20s var(--ease-out) both;background:#2a2527;color:#f9eeec}
+@keyframes editorial-menu-in{from{translate:0 -5px}to{translate:0 0}}
+@media(prefers-reduced-motion:reduce){.room-menu{animation:none}}
