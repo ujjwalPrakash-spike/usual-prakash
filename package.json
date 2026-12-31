@@ -6,19 +6,26 @@
     "dev": "next dev",
     "build": "npm run typecheck && next build",
     "start": "next start",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "cms:setup": "node scripts/setup-cms.mjs",
+    "cms:backup": "node --env-file-if-exists=.env.local scripts/backup-cms.mjs",
+    "cms:test": "node scripts/test-cms.mjs"
   },
   "dependencies": {
     "framer-motion": "15.0.1",
     "lenis": "1.3.30",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }

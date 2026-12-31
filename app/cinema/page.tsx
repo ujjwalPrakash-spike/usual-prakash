@@ -4,6 +4,7 @@ import {Picture} from '@/components/Picture';
 import {ResourceRow} from '@/components/RoomElements';
 import {PostList} from '@/components/PostList';
 import {art,resources} from '@/lib/content';
+export const dynamic='force-dynamic';
 export const metadata:Metadata={title:'Movies'};
 export default function Movies(){
   return <div className="org-page movie-page"><div className="wrap">

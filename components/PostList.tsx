@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import {notes,type Note} from '@/lib/content';
-
-export function PostList({topic='Writing',status='published',empty='No posts published yet.'}:{topic?:NonNullable<Note['topic']>;status?:Note['status'];empty?:string}){
-  const posts=notes.filter(note=>(note.topic??'Writing')===topic&&note.status===status);
+import {listPublished} from '@/lib/cms/posts';
+import {postHref,type Topic} from '@/lib/cms/schema';
+export function PostList({topic='Writing',empty='No posts published yet.',excludeLinks=false}:{topic?:Topic;empty?:string;excludeLinks?:boolean}){
+  const posts=listPublished(topic).filter(post=>!excludeLinks||post.format!=='Link');
   if(!posts.length)return <p>{empty}</p>;
-  return <div className="writing-list">{posts.map(note=><Link key={note.slug} href={'/notebook/'+note.slug}><span>{note.kind}{status==='draft'?' · Draft':''}</span><h3>{note.title}</h3><p>{note.intro}</p><span className="writing-arrow" aria-hidden="true">↗</span></Link>)}</div>;
+  return <div className="writing-list">{posts.map(post=><Link key={post.id} href={postHref(post)}><span>{post.format}</span><h3>{post.title}</h3><p>{post.summary}</p><span className="writing-arrow" aria-hidden="true">↗</span></Link>)}</div>;
 }

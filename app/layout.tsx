@@ -8,6 +8,7 @@ import './globals.css';
 import './editorial.css';
 import './organization.css';
 import './living.css';
+import './cms.css';
 
 export const metadata:Metadata = {
   title:{default:'usual_prakash — personal website',template:'%s · usual_prakash'},

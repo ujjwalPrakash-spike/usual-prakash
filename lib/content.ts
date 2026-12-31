@@ -33,25 +33,6 @@ export const resources: Resource[] = [
   {title:'Neal.fun',domain:'neal.fun',url:'https://neal.fun/',description:'Playful interactive experiments and browser games.',category:'Play'},
   {title:'The Creative Independent',domain:'thecreativeindependent.com',url:'https://thecreativeindependent.com/',description:'Interviews and practical advice from artists and creative people.',category:'Make'},
 ];
-export type Note = {slug:string; status:'draft'|'published'; topic?:'Writing'|'Movies'|'Racing'|'Software'; kind:string; title:string; intro:string; body:string[]; accent:string; image?:Asset};
-export const notes: Note[] = [
-  {slug:'beautifully-unimportant',status:'draft',kind:'Essay',title:'Why hobbies matter',intro:'A short essay about doing things just for enjoyment.',accent:'rose',body:[
-    'There is a peculiar expectation that every hour of the day ought to have an output. Reading becomes learning, walking becomes a wellness activity, hobbies become something to put on a résumé.',
-    'But there should be space for the beautifully unimportant: a conversation that wanders into nonsense, a picture of the sky, a movie that makes the walk home feel different.',
-    'This corner of the internet is an experiment in keeping some of those things. Nothing about it has to be efficient. It just has to be worth noticing.'
-  ]},
-  {slug:'computer-personality',status:'draft',kind:'Fragment',title:'Building things for fun',intro:'A short thought about making side projects.',accent:'lavender',body:[
-    'Build a little website. Make a button that is enjoyable to press. Spend an irresponsible amount of time choosing the right shade of pink.',
-    'Not every project needs a market. Some of them are reminders that making things can be pleasurable even when nobody asks you to make them.'
-  ]},
-  {slug:'things-without-posts',status:'draft',kind:'List',title:'Four small observations',intro:'A list of everyday thoughts.',accent:'blue',body:[
-    'A conversation is often best just after someone says they should probably leave.',
-    'There is a particular joy in an impractically long way home.',
-    'A good movie can turn a normal street into closing credits.',
-    '“Quickly” has never made an estimate more accurate.'
-  ]},
-];
-
 export const resourceTopics: Record<Resource['category'], string> = {
   Look:'Art', Watch:'Movies', Play:'Games', Make:'Software', Drive:'Racing'
 };
@@ -64,6 +45,5 @@ export const archiveEntries:Entry[] = [
   {id:'woodblock-prints',title:'Japanese woodblock prints',description:'Three public-domain prints from The Metropolitan Museum of Art.',topic:'Art',type:'Collection',href:'/frames#prints'},
   {id:'photographs',title:'Photography from around the web',description:'A small collection of credited photographs.',topic:'Art',type:'Collection',href:'/frames#photos'},
   ...resources.map((resource):Entry=>({id:resource.domain,title:resource.title,description:resource.description,topic:resourceTopics[resource.category],type:'Website',href:resource.url,external:true})),
-  ...notes.map((note):Entry=>({id:note.slug,title:note.title,description:note.intro,topic:note.topic??'Writing',type:note.status==='draft'?'Draft':'Post',href:'/notebook/'+note.slug})),
 ];
 export const discoverableEntries=archiveEntries.filter(entry=>entry.type!=='Draft');

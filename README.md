@@ -1,42 +1,74 @@
 # usual_prakash
 
-A personal website built with Next.js App Router, TypeScript, CSS, Framer Motion and Lenis.
+A personal website built on Next.js, TypeScript, Framer Motion and Lenis. The CMS branch adds a private, single-author studio without changing the public site's creative identity.
 
-## Run locally
+## Run and set up the CMS
+
+Requires Node.js 22.13 or later (Node 24 recommended); SQLite is built in. From the project:
 
 ```bash
 npm ci
+npm run cms:setup
 npm run dev
 ```
 
-Visit http://localhost:3000. Run `npm run build` before deploying.
+Open http://localhost:3000/admin and enter the generated password. The setup command shows it **once** and writes only its salted scrypt hash to the gitignored `.env.local`. Store it safely. There is no default password. If forgotten, run `npm run cms:setup -- --reset` and restart Next.js; previous login sessions become invalid.
 
-## Pages
+The public website is at http://localhost:3000. To use a different origin use `npm run cms:setup -- --origin https://your-domain.example` during setup (or `--reset` to reconfigure). Use the exact configured origin when signing in; HTTP is accepted only for local loopback addresses. For real deployment use HTTPS.
 
-| Page | Route | Content |
-| --- | --- | --- |
-| Home | / | Changing six-topic visual feature, direct topic links, discovery ticket and featured finds |
-| All entries | /posts | Search and filter all collections, posts, projects and websites |
-| Writing | /notebook | Diary entries, essays, lists and short thoughts |
-| Movies | /cinema | Movie posts and film websites |
-| Racing | /garage | Racing posts and circuit websites |
-| Software | /workbench | Projects, programming posts and useful websites |
-| Art | /frames | Interactive artwork spotlight, credited art and photography, and image viewer |
-| Links | /shelf | Searchable directory of external websites |
-| About | /about | Personal introduction and Instagram |
+## Studio workflow
 
-## Add content
+1. Create an entry at `/admin`.
+2. Pick a topic (Writing, Movies, Racing, Software, Art, Links) and format (Diary, Essay, Note, List, Review, Watchlist, Project, Photo story, Link).
+3. Write a title, summary and structured blocks: paragraphs, headings, quotes, lists, links or photos. Upload a cover or inline image and supply an accessible description/optional credit.
+4. Preview the public article layout, then save a private draft or publish.
+5. After publishing, the entry appears on the homepage, in its topic and searchable archive. Link-format posts redirect from the archive to their external website.
+6. Edit, unpublish or delete from your studio. Editing a published entry preserves its URL; unpublishing removes its public route and private image access.
 
-Edit `lib/content.ts`. The site automatically builds article routes, the searchable index and the relevant topic page.
+The editor uses content blocks, not arbitrary HTML. JPEG, PNG and WebP uploads are limited to 8 MB and 32 megapixels, resized and re-encoded as WebP without original metadata. Images are not stored in `public/`. Unused uploads remain in the database for now; deleting a post removes public access but does not immediately erase the image from storage. Backups retain older content, so protect them.
 
-- To write an entry, add an object to `notes` with a unique `slug`, `status` (draft or published), `topic` (Writing, Movies, Racing, or Software), `kind` (Essay, Fragment, or List), `title`, `intro`, `body` (array of paragraphs or list items), and `accent`.
-- Use `published` only for real, finished posts. Existing three drafts are **public sample layout previews**, not private drafts. Do not put confidential text in them.
-- Add a link to `resources`; category keys Look, Watch, Play, Make, Drive map to Art, Movies, Games, Software, Racing.
-- Collections and projects are listed in `archiveEntries`, and galleries are assembled in `app/frames/page.tsx`.
-- The ticket draws from the archive excluding sample drafts. It never redirects a visitor without their action.
+## Data storage and backups
 
-Images are local in `public/images`; credits and licenses are in `public/image-credits.txt`. The Bricolage Grotesque and Fraunces variable fonts are bundled with their SIL Open Font Licenses. The palette uses blush, cream, burgundy, and powder blue, with distinct section colors. Lenis smooths wheel scrolling, touch remains native, and motion honors reduced-motion preferences.
+By default, the content, media, login sessions and login throttle live in the gitignored `.cms-data/content.sqlite`. The database is not committed. Use a dedicated persistent private directory outside `public/` and outside tracked source files for deployment, for example:
 
-The real profile avatar is not yet included. Replace the sample writing and add original photos, genuine reviews, and racing posts before submitting the site for awards. See DESIGN-RESEARCH.md for the earlier research and changes.
+```bash
+CMS_DATA_DIR=/srv/usual-prakash-data npm run start
+```
 
-The homepage changes topic every six seconds while visible and idle. Hover or focus previews a topic; selecting the topic itself opens its page. Previous, next and pause/play controls are available, and automatic rotation is disabled for reduced-motion preferences. The sticky nav follows each route’s exact palette. The art spotlight supports next/previous and individual artwork selection.
+For the production server set `CMS_ORIGIN` and `CMS_ADMIN_PASSWORD_HASH` via a private environment file/secret store, and persist the same data directory across restarts. Use a single self-hosted Node server with persistent disk. This version is **not suitable for ephemeral/serverless filesystems** (including a default Vercel filesystem). A managed database/blob storage adapter would be required there.
+
+Run a consistent online backup:
+
+```bash
+npm run cms:backup
+```
+
+This writes a timestamped SQLite backup under `.cms-data/backups` (or your configured data directory). Copy it to a separate secure location. Keep backups private: they include drafts, images and hashed session records. Use the same environment when backing up custom storage. To restore, stop the server, move the existing database and any `content.sqlite-wal` / `content.sqlite-shm` companions to a safe backup location, copy the chosen backup as `content.sqlite`, restrict file permissions, and restart. Reset the CMS password after a restore to invalidate old sessions.
+
+## Security controls and deployment
+
+- Salted scrypt password hash, random server-side session tokens (only token digests stored), expiry and logout; HttpOnly, SameSite=Strict cookies, Secure on HTTPS.
+- Exact origin checks for mutations; authentication on save, delete and upload; an atomic login-attempt throttle (10 attempts per 10 minutes; a public attacker could trigger a temporary global lockout).
+- All user text is rendered as escaped React text and external links limited to valid HTTP/HTTPS URLs.
+- Drafts and unreferenced images are excluded from public routes and archive; media and admin responses are not cached.
+- Use HTTPS and reverse-proxy request/body/rate limits, restrict admin access via VPN or firewall if appropriate, and maintain OS/dependency updates. This is a single-user CMS, not an externally audited security product.
+
+## Public pages
+
+| Page | Route |
+| --- | --- |
+| Home | / |
+| All entries | /posts |
+| Writing | /notebook |
+| Movies | /cinema |
+| Racing | /garage |
+| Software | /workbench |
+| Art | /frames |
+| Links | /shelf |
+| About | /about |
+| Published article | /entry/[slug] |
+| Private studio | /admin |
+
+Existing curated links and artwork remain in `lib/content.ts`. Credits and source licenses are in `public/image-credits.txt` and `public/fonts`. The sample draft articles from the pre-CMS version are no longer published. The original avatar has not been transferred into the project.
+
+Run `npm run build` before deploying. Run `npm run cms:test` after the build for a reproducible integration suite using an isolated temporary database. The homepage rotates while visible and idle; pause/next/previous and reduced-motion behavior remain available. The CMS never modifies the public site's rotation, typography or navigation settings.

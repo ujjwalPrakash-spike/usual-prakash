@@ -1,9 +1,9 @@
 'use client';
 import Link from 'next/link';
 import {useState} from 'react';
-import {discoverableEntries,type Entry} from '@/lib/content';
+import {type Entry} from '@/lib/content';
 
-export function DiscoveryTicket(){
+export function DiscoveryTicket({entries:discoverableEntries}:{entries:Entry[]}){
   const [ticket,setTicket]=useState<{entry:Entry;serial:number}|null>(null);
   const [seen,setSeen]=useState<string[]>([]);
   const draw=()=>{
@@ -18,7 +18,7 @@ export function DiscoveryTicket(){
     <div className="wrap ticket-layout">
       <div className="ticket-copy">
         <h2>Surprise me.</h2>
-        <p>Not sure where to start? Pull a ticket for a random collection, project or website.</p>
+        <p>Not sure where to start? Pull a ticket for a random collection, project, post or website.</p>
         <button className="ticket-trigger" type="button" onClick={draw}>{ticket?'Draw another ticket':'Draw a ticket'}<span aria-hidden="true">↘</span></button>
       </div>
       <div className="ticket-machine">

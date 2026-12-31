@@ -4,6 +4,7 @@ import {art,resources} from '@/lib/content';
 import {Picture} from '@/components/Picture';
 import {ResourceRow} from '@/components/RoomElements';
 import {PostList} from '@/components/PostList';
+export const dynamic='force-dynamic';
 export const metadata:Metadata={title:'Racing'};
 export default function Racing(){
   return <div className="org-page racing-page"><div className="wrap">

@@ -4,11 +4,16 @@ import {art} from '@/lib/content';
 import {LivingHome} from '@/components/LivingHome';
 import {DiscoveryTicket} from '@/components/DiscoveryTicket';
 import {Reveal} from '@/components/Motion';
+import {listPublished,publicEntries} from '@/lib/cms/posts';
+import {LatestEntries} from '@/components/cms/LatestEntries';
+export const dynamic='force-dynamic';
 
 export default function Home(){
+  const published=listPublished();
   return <div className="organized-home">
     <LivingHome/>
-    <DiscoveryTicket/>
+    <LatestEntries posts={published}/>
+    <DiscoveryTicket entries={publicEntries(published)}/>
     <section className="wrap home-picks">
       <Reveal className="picks-heading"><h2>Worth a look.</h2><Link href="/posts">See all entries →</Link></Reveal>
       <div className="picks-grid">

@@ -1,10 +1,13 @@
 'use client';
 import Lenis from 'lenis';
+import {usePathname} from 'next/navigation';
 import {useEffect,useRef} from 'react';
 
 export function ScrollExperience(){
   const meter=useRef<HTMLDivElement>(null);
+  const pathname=usePathname();
   useEffect(()=>{
+    if(pathname.startsWith('/admin'))return;
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
     let lenis:Lenis|null=null;
     const progress=()=>{
@@ -33,6 +36,6 @@ export function ScrollExperience(){
     window.addEventListener('usual:overlay-open',pause);
     window.addEventListener('usual:overlay-close',resume);
     return ()=>{lenis?.destroy();observer.disconnect();window.removeEventListener('scroll',progress);window.removeEventListener('resize',progress);preference.removeEventListener('change',configure);window.removeEventListener('usual:scroll-reset',reset);window.removeEventListener('usual:overlay-open',pause);window.removeEventListener('usual:overlay-close',resume)};
-  },[]);
+  },[pathname]);
   return <div ref={meter} className="scroll-meter" aria-hidden="true"/>;
 }
