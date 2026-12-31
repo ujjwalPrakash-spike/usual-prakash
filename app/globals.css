@@ -472,3 +472,28 @@ html:has(.photo-viewer[open]){overflow:hidden}
 @keyframes directory-swap{from{clip-path:inset(0 100% 0 0);scale:1.08}to{clip-path:inset(0);scale:1}}
 @media(max-width:720px){.directory-preview{display:none}}
 @media(prefers-reduced-motion:reduce){.directory-image img{animation:none!important}}
+
+/* Rendered QA: preserve the typeface's distinctive shapes without colliding glyphs. */
+.hero-copy h1{font-size:clamp(61px,7.45vw,111px);letter-spacing:-.035em;word-spacing:.045em;font-variation-settings:"opsz" 72,"wdth" 100;line-height:.94}
+.hero-line-accent{letter-spacing:-.035em;word-spacing:normal;font-variation-settings:"opsz" 72,"SOFT" 28,"WONK" 1}
+.hero-line{padding-right:.12em}
+.page-intro h1,.frames-hero .page-intro h1{letter-spacing:-.042em;word-spacing:.035em;line-height:1.01;font-variation-settings:"opsz" 72,"wdth" 100}
+.index-heading h2,.discovery-copy h2,.gallery-intro h2{letter-spacing:-.045em;word-spacing:.035em;line-height:1.03}
+.room-name,.resource-row h3,.footer-brand{letter-spacing:-.035em}
+.window-inner .picture img{height:100%;width:100%;object-fit:cover}
+.window-tag{top:50%;bottom:auto;left:12px}
+@media(min-width:721px) and (max-width:1050px){.hero-copy h1{font-size:clamp(45px,6.35vw,67px)}}
+@media(max-width:720px){.hero-copy h1{font-size:clamp(48px,12.15vw,86px);line-height:.94}}
+@media(max-width:360px){.hero-copy h1{font-size:clamp(42px,12.6vw,48px)}}
+@media(max-width:720px){
+ .hero-copy h1{font-size:clamp(48px,14.4vw,90px)}
+ .scene-note{top:5%;width:34%;padding:9px;gap:7px}
+ .scene-note .note-bottom{font-size:10px}
+}
+@media(max-width:360px){
+ .hero-copy h1{font-size:clamp(46px,14vw,50px)}
+ .scene-note{width:36%;top:4%;padding:7px;gap:6px}
+ .scene-note>span:nth-child(2){font-size:16px}
+ .scene-note .note-bottom{font-size:9px}
+ .scene-car{bottom:6%}
+}
